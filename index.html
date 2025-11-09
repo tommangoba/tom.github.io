@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tom Mangoba | Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #ffffff;
+      --secondary: #f8fafc;
+      --accent: #3b82f6;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      background-color: var(--primary);
+      color: var(--text);
+      scroll-behavior: smooth;
+      font-weight: 300;
+    }
+
+    header {
+      background: var(--primary);
+      text-align: center;
+      padding: 4rem 1rem;
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    header .title {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 400;
+      padding: 0.6rem 1.2rem;
+      border-radius: 25px;
+      transition: var(--transition);
+      border: 1px solid var(--border);
+      background: var(--primary);
+    }
+
+    .social-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    section {
+      max-width: 800px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--text);
+      margin-bottom: 2rem;
+      font-weight: 400;
+      text-align: center;
+      letter-spacing: -0.5px;
+    }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    .profile-img-container {
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      transition: var(--transition);
+      background: linear-gradient(45deg, #f0f9ff, #e0f2fe);
+    }
+
+    .profile-img:hover {
+      transform: scale(1.02);
+    }
+
+    .about-text {
+      max-width: 600px;
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-light);
+    }
+
+    .about-text strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+      justify-content: center;
+    }
+
+    .skill {
+      background: var(--primary);
+      padding: 0.8rem 1.5rem;
+      border-radius: 20px;
+      font-weight: 400;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      transition: var(--transition);
+    }
+
+    .skill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .skill i {
+      color: var(--accent);
+    }
+
+    .project {
+      background: var(--primary);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .project:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .project h3 {
+      color: var(--text);
+      margin-bottom: 1rem;
+      font-weight: 400;
+      font-size: 1.3rem;
+    }
+
+    .project p {
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+    }
+
+    .certification {
+      background: var(--primary);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .certification:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .certification-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .certification-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .certification-title {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .certification-issuer {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .certification p {
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    footer {
+      background: var(--secondary);
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-top: 4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    .contact-item i {
+      color: var(--accent);
+    }
+
+    .copyright {
+      color: var(--text-light);
+      margin-top: 2rem;
+      font-size: 0.8rem;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--text-light);
+      font-size: 1.5rem;
+      animation: bounce 2s infinite;
+      cursor: pointer;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) translateX(-50%);
+      }
+      40% {
+        transform: translateY(-10px) translateX(-50%);
+      }
+      60% {
+        transform: translateY(-5px) translateX(-50%);
+      }
+    }
+
+    /* Cute cartoon photo styling */
+    .cartoon-avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #a5b4fc, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cartoon-face {
+      width: 120px;
+      height: 140px;
+      background: #fef3c7;
+      border-radius: 60% 60% 50% 50%;
+      position: relative;
+    }
+
+    .cartoon-eyes {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 40px;
+    }
+
+    .eye {
+      width: 20px;
+      height: 25px;
+      background: #1e293b;
+      border-radius: 50%;
+      position: relative;
+      animation: blink 4s infinite;
+    }
+
+    @keyframes blink {
+      0%, 45%, 55%, 100% { height: 25px; }
+      50% { height: 5px; }
+    }
+
+    .cartoon-mouth {
+      width: 40px;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 0 0 20px 20px;
+      margin: 20px auto 0;
+    }
+
+    .hair {
+      position: absolute;
+      top: -10px;
+      width: 140px;
+      height: 40px;
+      background: #1e293b;
+      border-radius: 50% 50% 0 0;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        min-height: 80vh;
+        padding: 3rem 1rem;
+      }
+      
+      header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .title {
+        font-size: 1.1rem;
+      }
+      
+      section {
+        padding: 0 1.5rem;
+        margin: 3rem auto;
+      }
+      
+      .contact-info {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .social-links {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .social-links a {
+        width: 180px;
+        justify-content: center;
+      }
+      
+      .cartoon-avatar {
+        width: 150px;
+        height: 150px;
+      }
+      
+      .cartoon-face {
+        width: 90px;
+        height: 105px;
+      }
+      
+      .eye {
+        width: 15px;
+        height: 20px;
+      }
+      
+      .cartoon-mouth {
+        width: 30px;
+        height: 8px;
+      }
+      
+      .hair {
+        width: 105px;
+        height: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="profile-img-container">
+        <div class="cartoon-avatar">
+          <div class="hair"></div>
+          <div class="cartoon-face">
+            <div class="cartoon-eyes">
+              <div class="eye"></div>
+              <div class="eye"></div>
+            </div>
+            <div class="cartoon-mouth"></div>
+          </div>
+        </div>
+      </div>
+      <h1>Tom Mangoba</h1>
+      <p class="title">Freshmen IT Student | Aspiring Software Engineer</p>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/tmangoba" target="_blank">
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+        <a href="https://github.com/tommangoba" target="_blank">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p>I'm a <strong>first-year Information Technology student</strong> and an <strong>aspiring Software Engineer</strong>. I'm passionate about learning how to build digital solutions and developing my programming skills.</p>
+        <p>Currently, I'm building my foundation in key technologies while exploring different areas of software development to find my specialization.</p>
+        <p>I'm excited about my journey in technology and look forward to growing my skills through projects, coursework, and real-world experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skills & Technologies</h2>
+    <div class="skills-container">
+      <div class="skill">
+        <i class="fab fa-html5"></i> HTML
+      </div>
+      <div class="skill">
+        <i class="fab fa-java"></i> Java
+      </div>
+      <div class="skill">
+        <i class="fab fa-python"></i> Python
+      </div>
+      <div class="skill">
+        <i class="fab fa-flutter"></i> Flutter
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    
+    <div class="project">
+      <h3>EduBurst: Learning Trivia Application</h3>
+      <p>A mobile learning application designed to make education engaging through interactive trivia and quizzes. EduBurst transforms traditional learning materials into fun, bite-sized challenges that help students retain information more effectively.</p>
+      <p>This project helped me understand mobile development fundamentals and user experience design principles.</p>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <h2 class="section-title">Activities & Achievements</h2>
+    
+    <div class="certification">
+      <div class="certification-header">
+        <div class="certification-icon">
+          <i class="fab fa-microsoft"></i>
+        </div>
+        <div>
+          <h3 class="certification-title">Microsoft Office Specialist: Excel Associate</h3>
+          <p class="certification-issuer">Microsoft 365 Apps</p>
+        </div>
+      </div>
+      <p>Certified in advanced Excel functionalities including data analysis, formulas, charts, and pivot tables using Microsoft 365 Apps.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>rodelynmanzo24@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <span>+63 961 510 0833</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Cavite, Philippines</span>
+      </div>
+    </div>
+    
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/tmangoba" target="_blank">
+        <i class="fab fa-linkedin"></i> LinkedIn
+      </a>
+      <a href="https://github.com/tommangoba" target="_blank">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+    </div>
+    
+    <p class="copyright">&copy; 2023 Tom Mangoba. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const sections = document.querySelectorAll('section');
+      const skills = document.querySelectorAll('.skill');
+      const certifications = document.querySelectorAll('.certification');
+      const projects = document.querySelectorAll('.project');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      sections.forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(20px)';
+        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(section);
+      });
+
+      skills.forEach(skill => {
+        skill.style.opacity = '0';
+        skill.style.transform = 'translateY(10px)';
+        skill.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        observer.observe(skill);
+      });
+
+      certifications.forEach(cert => {
+        cert.style.opacity = '0';
+        cert.style.transform = 'translateY(10px)';
+        cert.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        observer.observe(cert);
+      });
+      
+      projects.forEach(project => {
+        project.style.opacity = '0';
+        project.style.transform = 'translateY(10px)';
+        project.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        observer.observe(project);
+      });
+      
+      const scrollIndicator = document.querySelector('.scroll-indicator');
+      if (scrollIndicator) {
+        scrollIndicator.addEventListener('click', function() {
+          window.scrollTo({
+            top: document.getElementById('about').offsetTop,
+            behavior: 'smooth'
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
